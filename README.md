@@ -1,23 +1,110 @@
-# Food Drop Mobile v1.2
+# Food Drop Mobile v1.4
 
-Menu principal, boutique, personnalisation, orientation paysage. Six skins (dont le classique) et cinq palettes de nourriture (dont la classique). Les palettes de nourriture ne changent que les aliments bonus, afin que les obstacles restent reconnaissables. Aucun effet sur le gameplay.
+## Nouveautés principales
 
-1 point positif au terme de la partie = 1 pièce. Les pièces sont versées une seule fois à la fin ou en quittant via le menu pause. Aucun argent réel. Achat et équipement immédiats ; personnalisation pour les objets débloqués. Les pièces, achats et équipements sont stockés localement sur l’appareil, le record v1.1 est conservé. Effacer les données du site efface la progression. Pas de synchronisation entre appareils.
+La V1.4 transforme Food Drop en un jeu plus complet :
 
-Déploiement : importer tous les fichiers du ZIP à la racine du dépôt GitHub Pages existant, en remplaçant les anciens. Ne pas importer le dossier parent. Le cache v1.2 est renouvelé ; fermer et rouvrir l’application en ligne pour recevoir la mise à jour. Si nécessaire, rafraîchir le site.
+- système d'XP et de niveaux ;
+- récompenses de paliers ;
+- nouvelles apparences joueur ;
+- nouveaux skins de nourriture ;
+- onglet **AMIS** connecté à PlayFab ;
+- premier mode **1V1** contre bot ;
+- compatibilité avec les anciennes sauvegardes cloud `fooddrop_save_v1`.
 
-Tourner le téléphone en paysage : le manifeste demande cette orientation, mais certains navigateurs (notamment iOS) peuvent ignorer cette préférence. Le jeu reste accessible en portrait. Le mode paysage utilise une aire de jeu 720×400, commandes latérales sur les écrans bas, dash et audio d’origine. PC : flèches, Maj + flèche ou espace pour dash, M musique, V son, P pause. Les règles alimentaires sont purement fictives.
+## Progression
 
-## V1.3 — Account & Cloud Save
+- 1 point positif en fin de partie = 1 pièce.
+- Les pièces sont versées à la fin de la partie.
+- L'XP est gagnée à raison de **10 XP par point positif**.
+- Une victoire contre un bot donne **+50 XP bonus**.
+- Certains niveaux donnent des pièces, d'autres débloquent des skins ou des styles de nourriture.
 
-Le menu ACCOUNT utilise les API Client PlayFab du Title ID public `1DA51F`. Aucun SDK, compte Google, e-mail ou secret administrateur n'est nécessaire dans le jeu. L'authentification et le stockage cloud sont assurés par Microsoft PlayFab. Les nouveaux comptes utilisent un pseudo de 3 à 20 lettres, chiffres ou underscores et un mot de passe unique de 12 à 100 caractères. Ne pas utiliser son vrai nom ni réutiliser un mot de passe. Sans e-mail, il n'y a pas de réinitialisation automatique du mot de passe. Le mot de passe n'est pas conservé par le code ; le jeton de session reste seulement en mémoire. Une nouvelle connexion est nécessaire après fermeture/rechargement.
+## Boutique et personnalisation
 
-- LOGIN / CREATE ACCOUNT : ne changent pas la progression locale.
-- SAVE : envoie le profil courant et son record dans la clé privée `fooddrop_save_v1`. Une confirmation indique la progression remplacée. Dernière écriture gagnante en cas de sauvegardes simultanées sur deux appareils.
-- LOAD : demande confirmation, garde une copie de secours locale (`fooddrop-before-cloud-load`), puis remplace pièces, skins, styles, équipements, nombre de parties et record. Une sauvegarde absente/invalide ne remplace rien.
-- UNLINK ACCOUNT : déconnexion locale, pas suppression du compte. La progression locale reste accessible sur cet appareil, y compris pour un autre joueur qui l'utilise. Le jeu fonctionne sans compte et hors ligne ; Save/Load nécessitent Internet.
-- Les données locales restent modifiables par le client : ce système n'est pas un dispositif anti-triche et n'est pas adapté à un classement compétitif.
+La boutique contient maintenant davantage de skins joueur et de skins de nourriture.
 
-Installation : remplacer les sept fichiers à la racine de GitHub Pages (pas le dossier entier). Le cache est désormais `fooddrop-mobile-v1-3`. Ne pas supprimer les données du site pour mettre à jour : elles contiennent la progression locale. Fermer puis rouvrir en ligne si nécessaire.
+- **BOUTIQUE** : acheter les apparences.
+- **PERSONNALISER** : équiper uniquement ce qui est déjà débloqué.
+- Les skins restent purement cosmétiques : aucun bonus de gameplay.
 
-Tests : syntaxe JavaScript et scénario navigateur Chromium avec API et stockage simulés (inscription, connexion, sauvegarde privée, annulation du chargement, chargement, déconnexion, menu/boutique/jeu). Pas de compte réel créé ; test HTTPS avec PlayFab réel et test téléphone à faire. Vérifier les conditions PlayFab et la confidentialité applicable avant d'ouvrir les inscriptions au public, notamment pour des joueurs mineurs.
+## Amis
+
+Le menu **AMIS** permet :
+
+- d'ajouter un joueur par son nom d'utilisateur ;
+- d'actualiser la liste d'amis ;
+- de supprimer un ami.
+
+Ce système utilise l'API Client PlayFab du Title ID public `1DA51F`. Il faut être connecté dans le menu **ACCOUNT**.
+
+## 1v1
+
+La V1.4 inclut un premier mode **1V1 contre bot** avec trois difficultés :
+
+- Easy
+- Normal
+- Hard
+
+Le vrai duel **entre amis en ligne** n'est pas encore activé dans cette version : l'interface le mentionne déjà, mais la synchronisation temps réel viendra plus tard.
+
+## Sauvegarde locale et cloud
+
+Les données locales comprennent maintenant notamment :
+
+- pièces ;
+- parties jouées ;
+- skins débloqués ;
+- food skins débloqués ;
+- apparences équipées ;
+- XP totale ;
+- récompenses de niveaux déjà attribuées ;
+- nombre de victoires 1v1 contre bot.
+
+Le menu **ACCOUNT** garde les fonctions :
+
+- LOGIN / CREATE ACCOUNT ;
+- SAVE ;
+- LOAD ;
+- UNLINK ACCOUNT.
+
+La sauvegarde cloud reste stockée dans la clé privée PlayFab **`fooddrop_save_v1`** pour conserver la compatibilité avec la V1.3.
+
+## Déploiement GitHub Pages
+
+Importer les fichiers à la racine du dépôt GitHub Pages en remplaçant les anciens :
+
+- `index.html`
+- `manifest.webmanifest`
+- `sw.js`
+- `icon-192.png`
+- `icon-512.png`
+- `.nojekyll`
+- `README.md`
+
+Le cache du service worker est maintenant :
+
+- `fooddrop-mobile-v1-4`
+
+Si la nouvelle version n'apparaît pas tout de suite :
+
+1. ouvrir le site en ligne ;
+2. le fermer complètement ;
+3. le rouvrir ;
+4. éventuellement forcer un rafraîchissement.
+
+## Contrôles
+
+- **Mobile** : maintenir les boutons gauche/droite, bouton dash.
+- **PC** : flèches gauche/droite.
+- **Dash** : Maj + flèche, ou espace.
+- **M** : changer de musique.
+- **V** : couper/remettre le son.
+- **P** : pause.
+- **Entrée / R** : relancer rapidement depuis le menu ou la fin de partie.
+
+## Notes
+
+- Le jeu fonctionne toujours hors ligne pour le solo local.
+- Les fonctions Account, Amis, Save et Load nécessitent Internet.
+- Ce système n'est pas anti-triche : le stockage local reste modifiable par le client.
