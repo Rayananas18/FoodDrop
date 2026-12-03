@@ -1,4 +1,4 @@
-# Food Drop Mobile v1.5 — Quality of Life Update
+# Food Drop Mobile v1.6 — Quality of Life Update
 
 ## Nouveautés
 - COMPTE : option Rester connecté au login. Le jeton de session PlayFab est enregistré localement uniquement si cette option est cochée. Aucun mot de passe enregistré par le jeu. Déconnexion et expiration effacent le jeton. La connexion reste soumise à la durée de validité PlayFab ; ne pas activer sur un appareil partagé. Un jeton enregistré donne accès au compte tant qu’il est valide. Le backend réel doit être testé.
@@ -15,3 +15,16 @@ Remplacer les sept fichiers à la racine du dépôt GitHub Pages : index.html, m
 
 ## Tests
 Syntaxe JavaScript validée avec Node. Scénario Chromium : menus, langue, volumes, taille et déplacement des commandes, POV du bot, session mémorisée, restauration et déconnexion, chargement d’une sauvegarde simulée. Les tests ont utilisé une page injectée et un stockage/API simulés, pas les vrais comptes ni le service worker ; la navigation réseau du navigateur de test était bloquée. Test sur téléphone et PlayFab réel à faire après publication.
+
+## V1.6 — Friends & Versus
+
+IMPORTANT : les fonctionnalités sociales exigent le fichier séparé `FoodDrop_CloudScript_v1_6.js`, à déployer dans PlayFab Game Manager > titre 1DA51F > Automation > CloudScript > Upload New Revision > Deploy Revision to Live. Ne pas mettre ce script serveur dans le ZIP web ni le dépôt public. Si un script personnalisé existe déjà, conserver ses handlers et fusionner les nouveaux avant déploiement. Aucun secret à saisir dans le jeu. Conserver les règles de sécurité du titre ; ne pas activer les API serveur côté client.
+
+Mettre ensuite les 7 fichiers du ZIP web à la racine de GitHub Pages. Cache : fooddrop-mobile-v1-6. Conserver les données locales et la clé de sauvegarde privée fooddrop_save_v1 (schéma 2). Les comptes existants fonctionnent ; les anciennes listes d'amis unilatérales ne sont pas migrées automatiquement, il faut refaire une demande et l'accepter. Les victoires bot V1.4–1.5 sont conservées et débloquent rétroactivement les nouveaux cosmétiques correspondants. Les victoires ami commencent à zéro. Les paramètres V1.5 sont conservés.
+
+- AMIS : ajout par pseudo exact, demandes reçues dans un encadré, niveau déclaré par l'expéditeur, accepter/refuser. Refuser bloque les nouvelles demandes de cette personne jusqu'au déblocage. Annulation des demandes, suppression et blocage possibles. Pas de chat ni de recherche publique.
+- 1V1 : deux comptes distincts et amis confirmés, chacun ouvre le menu 1V1. Inviter, accepter, compte à rebours, mêmes séquences de nourriture (graine et simulation à 60 Hz), trois vies, mini-POV adverse via snapshots toutes les ~1,4 s (plus lent selon réseau), maximum 90 s ; si tous deux survivent, comparer les vies puis le score. Abandon ou perte de connexion : duel interrompu sans récompense. Les résultats sont expérimentaux, déclarés par les clients, non classés, pas anti-triche. Un duel abandonné peut rester réservé jusqu'à expiration (environ deux minutes). Ne pas utiliser pour une compétition publique.
+- PROGRESSION : parcours XP avec icônes pixel art, barres et parcours victoires distincts. 3/5/15/25 victoires bot ou ami : 2 skins joueur et 2 styles alimentaires par parcours. Les apparences Versus ne s'achètent pas.
+- Le stockage social côté serveur est séparé des sauvegardes de jeu. Ce prototype vise de petits tests familiaux ; les écritures concurrentes ne sont pas transactionnelles. Les appels CloudScript et lectures/écritures consomment les quotas PlayFab : surveiller la consommation, ne pas ouvrir au public sans revoir l'architecture, les limites, la modération et les règles de confidentialité avec un adulte responsable.
+
+Tests : syntaxe JS, Chromium avec contenu injecté et stockage/API simulés (menus FR/EN, parcours, boutique, bot, demandes, démarrage et fin de duel) ; CloudScript exécuté dans un environnement Node simulant les API serveur (acceptation/refus/blocage, invitations réservées aux amis mutuels, synchronisation, victoire/défaite). Aucun déploiement PlayFab ni test réseau réel ou téléphone effectué. Vérifier les API et la latence avec deux comptes de test après activation.
