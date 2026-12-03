@@ -1,110 +1,17 @@
-# Food Drop Mobile v1.4
+# Food Drop Mobile v1.5 — Quality of Life Update
 
-## Nouveautés principales
+## Nouveautés
+- COMPTE : option Rester connecté au login. Le jeton de session PlayFab est enregistré localement uniquement si cette option est cochée. Aucun mot de passe enregistré par le jeu. Déconnexion et expiration effacent le jeton. La connexion reste soumise à la durée de validité PlayFab ; ne pas activer sur un appareil partagé. Un jeton enregistré donne accès au compte tant qu’il est valide. Le backend réel doit être testé.
+- 1V1 BOT : mini-terrain au-dessus du terrain joueur. Le bot a sa propre position, ses aliments, ses collisions, ses vies et son score. Même succession d’aliments ; 3 difficultés de déplacement/réaction. Le dernier survivant gagne, égalité si les deux perdent leur dernière vie au même tick. Rejouer conserve le mode et la difficulté.
+- PROGRESSION : niveau actuel, barre XP, prochain palier, liste des récompenses et statut obtenu / à débloquer. Barème V1.4 conservé.
+- SETTINGS : français/anglais, deux volumes indépendants 0–100 %, test audio, éditeur des trois commandes mobiles. Glisser la touche, choisir la taille entre 44 et 150 px, réinitialiser, terminer. Dispositions distinctes par orientation, sauvegardées localement. Les réglages ne sont pas synchronisés dans le cloud.
+- Les skins de nourriture affectent uniquement les aliments bonus pour garder les obstacles reconnaissables. Correction de la fin de partie et de l’affichage du menu après un duel.
 
-La V1.4 transforme Food Drop en un jeu plus complet :
+## Limites
+Le duel entre amis en temps réel n’est pas implémenté ; la liste d’amis PlayFab reste disponible. Aucune promesse de matchmaking. Le stockage local et le cloud client ne constituent pas un système anti-triche. Pas de messagerie. Les comptes sans e-mail n’ont pas de récupération automatique du mot de passe.
 
-- système d'XP et de niveaux ;
-- récompenses de paliers ;
-- nouvelles apparences joueur ;
-- nouveaux skins de nourriture ;
-- onglet **AMIS** connecté à PlayFab ;
-- premier mode **1V1** contre bot ;
-- compatibilité avec les anciennes sauvegardes cloud `fooddrop_save_v1`.
+## Mise à jour
+Remplacer les sept fichiers à la racine du dépôt GitHub Pages : index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, .nojekyll, README.md. Ne pas importer le dossier parent. Le cache est fooddrop-mobile-v1-5. Rafraîchir en ligne ou fermer/rouvrir l’application. Ne pas effacer les données du site : la progression V1.3/V1.4 utilise les mêmes clés locales et la clé cloud privée fooddrop_save_v1. SAVE/LOAD restent manuels ; LOAD conserve une copie de secours locale avant remplacement.
 
-## Progression
-
-- 1 point positif en fin de partie = 1 pièce.
-- Les pièces sont versées à la fin de la partie.
-- L'XP est gagnée à raison de **10 XP par point positif**.
-- Une victoire contre un bot donne **+50 XP bonus**.
-- Certains niveaux donnent des pièces, d'autres débloquent des skins ou des styles de nourriture.
-
-## Boutique et personnalisation
-
-La boutique contient maintenant davantage de skins joueur et de skins de nourriture.
-
-- **BOUTIQUE** : acheter les apparences.
-- **PERSONNALISER** : équiper uniquement ce qui est déjà débloqué.
-- Les skins restent purement cosmétiques : aucun bonus de gameplay.
-
-## Amis
-
-Le menu **AMIS** permet :
-
-- d'ajouter un joueur par son nom d'utilisateur ;
-- d'actualiser la liste d'amis ;
-- de supprimer un ami.
-
-Ce système utilise l'API Client PlayFab du Title ID public `1DA51F`. Il faut être connecté dans le menu **ACCOUNT**.
-
-## 1v1
-
-La V1.4 inclut un premier mode **1V1 contre bot** avec trois difficultés :
-
-- Easy
-- Normal
-- Hard
-
-Le vrai duel **entre amis en ligne** n'est pas encore activé dans cette version : l'interface le mentionne déjà, mais la synchronisation temps réel viendra plus tard.
-
-## Sauvegarde locale et cloud
-
-Les données locales comprennent maintenant notamment :
-
-- pièces ;
-- parties jouées ;
-- skins débloqués ;
-- food skins débloqués ;
-- apparences équipées ;
-- XP totale ;
-- récompenses de niveaux déjà attribuées ;
-- nombre de victoires 1v1 contre bot.
-
-Le menu **ACCOUNT** garde les fonctions :
-
-- LOGIN / CREATE ACCOUNT ;
-- SAVE ;
-- LOAD ;
-- UNLINK ACCOUNT.
-
-La sauvegarde cloud reste stockée dans la clé privée PlayFab **`fooddrop_save_v1`** pour conserver la compatibilité avec la V1.3.
-
-## Déploiement GitHub Pages
-
-Importer les fichiers à la racine du dépôt GitHub Pages en remplaçant les anciens :
-
-- `index.html`
-- `manifest.webmanifest`
-- `sw.js`
-- `icon-192.png`
-- `icon-512.png`
-- `.nojekyll`
-- `README.md`
-
-Le cache du service worker est maintenant :
-
-- `fooddrop-mobile-v1-4`
-
-Si la nouvelle version n'apparaît pas tout de suite :
-
-1. ouvrir le site en ligne ;
-2. le fermer complètement ;
-3. le rouvrir ;
-4. éventuellement forcer un rafraîchissement.
-
-## Contrôles
-
-- **Mobile** : maintenir les boutons gauche/droite, bouton dash.
-- **PC** : flèches gauche/droite.
-- **Dash** : Maj + flèche, ou espace.
-- **M** : changer de musique.
-- **V** : couper/remettre le son.
-- **P** : pause.
-- **Entrée / R** : relancer rapidement depuis le menu ou la fin de partie.
-
-## Notes
-
-- Le jeu fonctionne toujours hors ligne pour le solo local.
-- Les fonctions Account, Amis, Save et Load nécessitent Internet.
-- Ce système n'est pas anti-triche : le stockage local reste modifiable par le client.
+## Tests
+Syntaxe JavaScript validée avec Node. Scénario Chromium : menus, langue, volumes, taille et déplacement des commandes, POV du bot, session mémorisée, restauration et déconnexion, chargement d’une sauvegarde simulée. Les tests ont utilisé une page injectée et un stockage/API simulés, pas les vrais comptes ni le service worker ; la navigation réseau du navigateur de test était bloquée. Test sur téléphone et PlayFab réel à faire après publication.
