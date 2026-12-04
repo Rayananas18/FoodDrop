@@ -38,3 +38,24 @@ Tests : syntaxe JS, Chromium avec contenu injecté et stockage/API simulés (men
 - POV ami lissée côté client par interpolation des positions et animation des aliments à partir des états reçus. Affichage volontairement différé d'environ 2,1 secondes ; la latence réseau et les trous de données peuvent encore provoquer des à-coups. Les scores/vies et résultats restent issus des états reçus. Fréquence réseau inchangée (~1,4 s entre débuts des requêtes, sous réserve de leur durée). Aucun changement au CloudScript V1.6.
 - Installation : remplacer les sept fichiers à la racine GitHub Pages. Cache `fooddrop-mobile-v1-7`. Ne pas effacer les données du navigateur. Les deux joueurs doivent idéalement utiliser la V1.7.
 - Tests : syntaxe Node, Chromium avec HTML chargé localement (navigation réseau bloquée dans l'environnement), menus FR/EN, catalogue, verrouillage XP, migration simulée, solo, bot et interpolation de deux états simulés. Pas de test de stockage persistant, de PlayFab réel ni de téléphone dans cet environnement.
+
+## V1.8 — Trails, Backgrounds & Solo Bonus
+
+- Traînées indépendantes des skins : aucune par défaut, 7 effets à acheter ou débloquer (XP, bot, ami). Le trait fonctionnel du dash reste visible.
+- 9 décors (dont le classique), accessibles par achat, XP ou victoires. Le décor sélectionné s'applique localement aux terrains affichés ; les nouvelles traînées/décors ne sont pas transmis au serveur. L'ancien CloudScript V1.6 reste compatible.
+- Bonus 500 pièces : 4 vies pendant les trois prochaines parties solo. Consommation d'une charge au démarrage, même en cas d'abandon ; reprendre après pause ne consomme pas de charge. Aucun effet en Versus. Achat non cumulable tant qu'une charge reste.
+- Parcours XP prolongé au niveau 100, sans modifier le calcul des niveaux. Six nouveaux cosmétiques XP exclusifs, quatre nouveaux paliers de traînées/décors XP, pièces. Rétroactivité des récompenses déjà atteintes. Nouveaux paliers bot/ami à 35 et 50 victoires.
+- Sprites mis en cache à leur résolution pixel native, agrandis sans lissage et positionnés sur des coordonnées entières. Les pixels opaques restent opaques ; les parties vides sont transparentes.
+- Nouveaux champs de profil conservés par la sauvegarde cloud manuelle existante ; aucun nouveau CloudScript. Éviter de sauvegarder depuis une ancienne version qui ne connaît pas les nouveaux champs.
+- Tests : Chromium avec HTML chargé directement et stockage simulé : menus, achat/équipement, migration niveau 40, paliers, bonus 3 parties (solo, pause, bot/ami), sérialisation cloud, pixels opaques pour les skins et burgers. PlayFab réel et rendu sur téléphone non vérifiés.
+- Installation : remplacer les sept fichiers du ZIP à la racine du dépôt. Cache `fooddrop-mobile-v1-8`.
+
+
+## V1.8.1 — Correctif duels privés
+
+- Déployer d’abord `FoodDrop_CloudScript_v1_8_1.js` dans Live Ops > Cloud Script > Revisions (Legacy) > Upload new revision > Save and deploy. Remplace le script V1.6, conserve les mêmes clés et fonctions. Ne pas publier le script serveur dans GitHub.
+- Mettre ensuite à jour les sept fichiers web sur tous les appareils. Le cache devient `fooddrop-mobile-v1-8-1`.
+- La POV demande un état toutes les 500 ms au plus (une requête en vol), avec une écriture serveur espacée de 400 ms minimum hors fin de partie. Lissage avec un retard cible de 750 ms et prédiction limitée à 550 ms. La latence réelle dépend de PlayFab et du réseau. Ce réglage augmente les appels réseau par rapport à V1.8.
+- Dès que le serveur confirme la victoire, le survivant poursuit localement jusqu’à perdre sa dernière vie. Une victoire, le bonus de 50 XP, les pièces et l’XP du score final sont attribués une seule fois à la fin. L’adversaire éliminé peut sortir du duel.
+- Suppression de la limite de 90 s ; protection serveur de 30 minutes pour un duel non résolu. Après confirmation de victoire, aucune limite de durée ni interrogation du serveur pendant la continuation. Une élimination quasi simultanée (moins de 0,12 s) reste une égalité selon le serveur. Solo et bot inchangés.
+- Prototype privé, sans anti-triche. Surveiller les quotas, tester sur deux appareils avec la nouvelle révision.
