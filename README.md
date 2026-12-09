@@ -88,3 +88,10 @@ Tests : syntaxe JS, Chromium avec contenu injecté et stockage/API simulés (men
 - Dès que le serveur confirme la victoire, le survivant poursuit localement jusqu’à perdre sa dernière vie. Une victoire, le bonus de 50 XP, les pièces et l’XP du score final sont attribués une seule fois à la fin. L’adversaire éliminé peut sortir du duel.
 - Suppression de la limite de 90 s ; protection serveur de 30 minutes pour un duel non résolu. Après confirmation de victoire, aucune limite de durée ni interrogation du serveur pendant la continuation. Une élimination quasi simultanée (moins de 0,12 s) reste une égalité selon le serveur. Solo et bot inchangés.
 - Prototype privé, sans anti-triche. Surveiller les quotas, tester sur deux appareils avec la nouvelle révision.
+
+
+## V1.9.1 — Power Rewards & Profile Polish
+
+Quatre cosmétiques exclusifs supplémentaires pour les succès existants de collecte des power-ups : Power Pulse (1, traînée commune), Volt Bites (25, nourriture atypique), Surge Runner (100, personnage rare), Thunder Realm (250, décor légendaire). La bannière Power Storm et toutes les récompenses existantes sont conservées. Les succès déjà acquis débloquent les nouveaux cosmétiques au chargement, sans réattribuer leurs pièces ou XP. Les compteurs existants restent inchangés. Les récompenses sont visibles dans les succès (aperçus) et la boutique (condition de déblocage). Les succès mis en avant sur les profils locaux et amis sont encadrés selon leur rareté.
+
+Déploiement : remplacer les sept fichiers GitHub. Le protocole et le CloudScript V1.9 ne changent pas. Les anciens clients peuvent afficher un cosmétique inconnu sous son apparence classique : mettre à jour les appareils avant de tester. Sauvegarder la progression puis éviter les sauvegardes depuis une version ancienne.
