@@ -1,27 +1,20 @@
-# Food Drop V1.9 — Power & Identity Update
+# Food Drop V1.9.2 — Custom Music Update
 
-## Installation (obligatoire pour les duels en ligne)
-1. Sauvegarder la progression depuis la V1.8.1 (sur l'appareil qui contient la progression la plus récente). Conserver une copie du ZIP précédent.
-2. Décompresser `FoodDrop_CloudScript_v1_9.zip`. Dans PlayFab : Live Ops → Cloud Script → Revisions (Legacy) → Upload new revision. Importer uniquement le `.js`, cocher le déploiement et sélectionner Save and deploy. Ce script conserve les clés de données amis/duels existantes de la V1.8.1 ; il ajoute un stockage de profil indépendant. Si un script serveur a été modifié en dehors de cette conversation, fusionner avant de déployer.
-3. Décompresser `FoodDrop_Mobile_v1_9.zip`. Remplacer les 7 fichiers à la racine du dépôt GitHub Pages. Ne pas supprimer les données du navigateur. Fermer et rouvrir en ligne si la version affichée reste ancienne.
-4. Mettre à jour les deux appareils : les nouvelles invitations, acceptations et actualisations de duels exigent la V1.9. Ne pas lancer une nouvelle partie pendant le déploiement. La sauvegarde cloud reste manuelle ; éviter de faire SAVE depuis une ancienne version.
+## Installation
+1. Conserver une copie du ZIP V1.9.1.
+2. Décompresser `FoodDrop_Mobile_v1_9_2.zip` et remplacer les 7 fichiers à la racine du dépôt GitHub Pages (`index.html`, `manifest.webmanifest`, `sw.js`, les deux icônes, `.nojekyll` et `README.md`). Ne pas importer le dossier parent.
+3. Aucun changement PlayFab ni nouveau CloudScript n'est nécessaire : le protocole des duels et les données de compte restent inchangés. Les réglages et musiques personnelles sont locaux à chaque navigateur/appareil.
+4. Ouvrir le site en ligne une fois pour actualiser le cache `fooddrop-mobile-v1-9-2`. Ne pas effacer les données du site : cela supprimerait aussi les musiques importées stockées localement.
 
-## Power-ups
-- Première apparition à environ 8 secondes, puis toutes les 12 à 18 secondes de simulation.
-- Aimant : attire les repas proches du joueur pendant 5 s ; Freeze : chute à 45 % de la vitesse pendant 5 s ; Double Score : double uniquement les points positifs pendant 8 s ; Bouclier : annule une perte de vie ; Super Dash : aucun cooldown pendant 5 s ; Cœur +1 : rend un cœur sans dépasser la limite (3 en 1v1, 3 ou 4 en solo selon le bonus).
-- Un power-up raté ne coûte aucune vie. Récupérer un effet temporisé déjà actif renouvelle sa durée. Le bouclier ne se cumule pas.
-- Contre bot : chaque apparition est copiée sur le terrain du bot. En ligne : même graine, même horloge de simulation, générateur indépendant des repas et des actions. Les effets sont individuels après collecte. La POV reste une vue interpolée et non un stream vidéo, dépendante de la latence PlayFab. Les mises à jour réseau restent ciblées toutes les 500 ms, comme en V1.8.1.
-
-## Succès
-31 succès permanents, récompenses automatiques en pièces et XP, certaines avec titre ou bannière exclusive. Les paliers déjà atteints de niveau, record, parties, victoires et collection sont évalués au chargement. Les nouveaux compteurs (repas attrapés, power-ups, obstacles évités, score sans perte de vie, pièces gagnées en partie, etc.) démarrent à zéro si absents de la sauvegarde. Le pop-up affiche le dernier succès obtenu si plusieurs se débloquent simultanément. Les récompenses ne sont attribuées qu'une fois par sauvegarde.
-
-## Profil
-- Sept bannières et huit titres (dont les classiques), accessibles via Boutique/Personnaliser et les parcours XP, Versus et Succès. Trois succès favoris, avatar parmi les skins acquis ou le skin équipé.
-- Le profil local est enregistré avec le reste de la progression. Pour le partager, ouvrir PROFIL → Publier / actualiser après connexion. Les amis confirmés peuvent consulter uniquement le dernier profil publié, depuis leur liste d'amis. Le bouton Masquer mon profil retire ce partage. Les changements suivants ne deviennent visibles qu'après une nouvelle publication.
-- Le serveur ne stocke pour le partage qu'un pseudo de compte, des statistiques de jeu et des identifiants cosmétiques. Aucun texte libre, aucune messagerie, pas de profil public. Le partage est facultatif. Les statistiques restent déclaratives ; pas d'anti-triche ni de classement public.
+## Musique personnalisée
+- Nouvel onglet **MUSIQUE / MUSIC** dans SETTINGS, séparé des réglages généraux.
+- Import multiple depuis les fichiers de l'appareil. Le sélecteur accepte les fichiers audio ; la lecture dépend des formats réellement décodables par le navigateur (par exemple MP3, WAV, OGG et certains fichiers M4A/AAC/FLAC).
+- Les fichiers importés sont conservés dans IndexedDB du navigateur. Ils ne sont ni téléversés sur GitHub/PlayFab ni synchronisés avec les autres appareils/comptes. Effacer les données du site ou changer de navigateur/appareil peut les faire perdre ; il faudra les réimporter.
+- Sélection d'une musique, aperçu/arrêt, suppression, volume dédié. Le bouton ♪ du jeu passe à la piste suivante parmi les trois musiques originales et les pistes importées. La piste sélectionnée est conservée dans les réglages locaux.
+- Les bruitages gardent leur volume indépendant. Les anciens réglages de volume, langue et commandes mobiles sont conservés.
 
 ## Vérifications
-Syntaxe JavaScript (client et serveur), Chromium local avec stockage simulé (menus, migration niveau 40, power-ups, apparitions déterministes, boutique, personnalisation, compteurs), CloudScript exécuté sur un stockage fictif (contrôle d'accès aux profils, masquage, refus des versions anciennes, frames power-up et victoire/défaite). PlayFab réel, service worker en production et gestes sur téléphone à vérifier. Aucun déploiement réel effectué ici.
+Syntaxe JavaScript validée avec Node et scénario Chromium local : ouverture des réglages, navigation entre onglets, import WAV/MP3 de test, lecture, sélection, stockage IndexedDB, rechargement, suppression, volume et conservation de l'ancien réglage. Le scénario Chromium utilise un stockage IndexedDB simulé pour tester les opérations de bibliothèque ; le stockage natif d’un vrai domaine, PlayFab réel, navigateur mobile et GitHub Pages en production restent à vérifier. Aucun déploiement réel effectué ici.
 
 ---
 
